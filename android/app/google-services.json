@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "648048330650",
+    "project_id": "chambitax-75a0b",
+    "storage_bucket": "chambitax-75a0b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:648048330650:android:684328f30a0939e455dc23",
+        "android_client_info": {
+          "package_name": "com.example.sprint1_base_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1KUlzEur4iIt2Nv-wS0gwl9E6X_gdJlE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
