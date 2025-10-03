@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sprint 1 – Base Flutter + Firebase (MVP)
 
 Este paquete contiene la base para iniciar el desarrollo del aplicativo del Condominio Santa Rosa usando **Flutter + Firebase**.
@@ -43,3 +44,7 @@ Incluye:
 - **Sprint 5**: Pruebas, QA y preparación para despliegue.
 
 > Nota: Este Sprint 1 solo inicializa Firebase y establece la navegación base de pantallas. Las funcionalidades están marcadas como `TODO:` para continuar en los siguientes sprints.
+=======
+# ProyectoElChamba
+ElChamba
+>>>>>>> 68e8e742964d79592469c24ae511875ae89cbbee
