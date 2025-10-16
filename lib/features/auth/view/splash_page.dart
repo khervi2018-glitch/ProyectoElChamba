@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../features/auth/view/auth_gate.dart';
+import 'auth_gate.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});

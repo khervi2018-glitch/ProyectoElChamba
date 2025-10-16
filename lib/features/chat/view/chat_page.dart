@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../features/chat/viewmodel/chat_viewmodel.dart';
-import '../features/chat/model/message.dart';
+import '../viewmodel/chat_viewmodel.dart';
+import '../model/message.dart';
 
 class ChatPage extends StatefulWidget {
   final String peerId;

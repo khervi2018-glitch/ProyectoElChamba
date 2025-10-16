@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-// lib/models/rating_model.dart
+/// Modelo de calificación entre cliente ↔ trabajador
 class RatingModel {
   final String id;
   final String workerId;
@@ -18,25 +18,28 @@ class RatingModel {
     required this.createdAt,
   });
 
+  /// ✅ Convierte el modelo a mapa para subir a Firestore
   Map<String, dynamic> toMap() {
     return {
       'workerId': workerId,
       'clientId': clientId,
       'score': score,
       'comment': comment,
-      'createdAt': createdAt,
+      'createdAt': Timestamp.fromDate(createdAt),
     };
   }
 
+  /// ✅ Crea el modelo desde Firestore
   factory RatingModel.fromMap(String id, Map<String, dynamic> map) {
-
     return RatingModel(
       id: id,
-      workerId: map['workerId'] as String,
-      clientId: map['clientId'] as String,
-      score: (map['score'] as num).toInt(),
+      workerId: (map['workerId'] ?? '') as String,
+      clientId: (map['clientId'] ?? '') as String,
+      score: (map['score'] is num) ? (map['score'] as num).toInt() : 0,
       comment: map['comment'] as String?,
-      createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      createdAt: (map['createdAt'] is Timestamp)
+          ? (map['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
     );
   }
 }

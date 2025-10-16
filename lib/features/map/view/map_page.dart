@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import '../../../core/routes.dart';
 
 class MapPage extends StatelessWidget {
   const MapPage({super.key});
 
+  // 🔹 Todas las categorías en minúsculas para coincidir con Firestore
   final List<Map<String, dynamic>> _categories = const [
-    {'name': 'Limpieza', 'icon': Icons.cleaning_services},
-    {'name': 'Plomería', 'icon': Icons.water_damage},
-    {'name': 'Electricidad', 'icon': Icons.electrical_services},
-    {'name': 'Pintura', 'icon': Icons.format_paint},
-    {'name': 'Carpintería', 'icon': Icons.home_repair_service},
-    // 👇 Nuevas categorías
-    {'name': 'Técnico en soporte TI', 'icon': Icons.support_agent},
-    {'name': 'Técnico de computadoras', 'icon': Icons.computer},
-    {'name': 'Técnico informático', 'icon': Icons.memory},
+    {'name': 'limpieza', 'icon': Icons.cleaning_services},
+    {'name': 'plomería', 'icon': Icons.water_damage},
+    {'name': 'electricidad', 'icon': Icons.electrical_services},
+    {'name': 'pintura', 'icon': Icons.format_paint},
+    {'name': 'carpintería', 'icon': Icons.home_repair_service},
+    {'name': 'técnico en soporte ti', 'icon': Icons.support_agent},
+    {'name': 'técnico de computadoras', 'icon': Icons.computer},
+    {'name': 'técnico informático', 'icon': Icons.memory},
   ];
 
   @override
@@ -43,8 +44,8 @@ class MapPage extends StatelessWidget {
                   onTap: () {
                     Navigator.pushNamed(
                       context,
-                      '/search',
-                      arguments: {'category': cat['name']},
+                      Routes.search,
+                      arguments: {'category': cat['name']}, // 👈 En minúscula
                     );
                   },
                   borderRadius: BorderRadius.circular(16),
@@ -60,7 +61,8 @@ class MapPage extends StatelessWidget {
                         Icon(cat['icon'], size: 40, color: Colors.teal),
                         const SizedBox(height: 8),
                         Text(
-                          cat['name'],
+                          // 👇 Mostramos con mayúscula inicial para estética
+                          cat['name'][0].toUpperCase() + cat['name'].substring(1),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 14,

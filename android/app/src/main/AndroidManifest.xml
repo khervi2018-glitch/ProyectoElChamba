@@ -1,9 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.sprint1_base_app">
 
     <application
-        android:label="sprint1_base_app"
+        android:label=  "App ElChamba"  
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- "sprint1_base_app" -->
         <activity
 
             android:name=".MainActivity"

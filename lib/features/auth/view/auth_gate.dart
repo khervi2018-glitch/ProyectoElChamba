@@ -1,11 +1,17 @@
-// lib/features/auth/view/auth_gate.dart
+// 📂 lib/features/auth/view/auth_gate.dart
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:provider/provider.dart';
-import '../viewmodel/auth_viewmodel.dart';
-import '../../../pages/login_page.dart';
-import '../view/role_router.dart';
 
+import '../viewmodel/auth_viewmodel.dart';
+import '../view/role_router.dart';
+import 'login_page.dart';
+
+/// 🚪 AuthGate: Puerta de autenticación
+/// - Escucha los cambios en el estado de FirebaseAuth.
+/// - Si no hay sesión → muestra LoginPage.
+/// - Si hay sesión → carga los datos del usuario desde Firestore.
+/// - Cuando los datos están listos → redirige a RoleRouter.
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
@@ -14,33 +20,34 @@ class AuthGate extends StatelessWidget {
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snap) {
+        // ⏳ Mientras se conecta a Firebase
         if (snap.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
           );
         }
 
-        // Si no hay usuario logueado → Login
+        // 🚫 Si no hay usuario logueado → LoginPage
         if (!snap.hasData) return const LoginPage();
 
-        // Si hay usuario logueado → cargar perfil
-        final vm = context.watch<AuthViewModel>();
+        // ✅ Si hay sesión activa
+        final authVM = context.watch<AuthViewModel>();
 
-        // ⚡ cargar perfil después del primer frame
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (vm.me == null && !vm.loading) {
-            context.read<AuthViewModel>().loadCurrentUser();
-          }
-        });
+        // ⚙️ Cargar perfil solo una vez (si no está cargando y no hay datos)
+        if (!authVM.loading && authVM.me == null) {
+          Future.microtask(() => authVM.loadCurrentUser());
+        }
 
-        // Mostrar loader mientras carga
-        if (vm.loading || vm.me == null) {
+        // ⏳ Mientras carga los datos del perfil
+        if (authVM.loading || authVM.me == null) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
 
-        // Cuando ya cargó el perfil → RoleRouter
+        // 🚀 Usuario autenticado y perfil cargado → Enviar a RoleRouter
         return const RoleRouter();
       },
     );
